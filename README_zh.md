@@ -16,11 +16,11 @@ platform :ios, '15.0'
 
 target 'YourApp' do
   use_frameworks!
-  pod 'SUDGI', '3.0.0'
+  pod 'SUDGI', '3.1.0'
 
   # 可选广告集成：按需选择一个组合。
-  # pod 'SUDM/china', '3.0.0'
-  # pod 'SUDM/global', '3.0.0'
+  # pod 'SUDM/china', '3.1.0'
+  # pod 'SUDM/global', '3.1.0'
 end
 ```
 
@@ -36,10 +36,10 @@ pod install --repo-update
 
 | Pod | 版本 |
 | --- | --- |
-| SUDCoreKit | 3.0.0 |
-| SUDReport | 3.0.0 |
-| SUDGI | 3.0.0 |
-| SUDM | 3.0.0 |
+| SUDCoreKit | 3.0.0, 3.1.0 |
+| SUDReport | 3.0.0, 3.1.0 |
+| SUDGI | 3.0.0, 3.1.0 |
+| SUDM | 3.0.0, 3.1.0 |
 
 初始收录的 `3.0.0` 规格与 CocoaPods trunk 已发布的元数据保持一致。
 
@@ -51,7 +51,7 @@ pod install --repo-update
 4. 检查元数据，再使用本源和 CocoaPods CDN，在干净宿主中验证依赖解析和集成。`--quick` 仅检查元数据，不下载二进制或构建 SDK：
 
    ```bash
-   pod spec lint Specs/SUDGI/3.0.0/SUDGI.podspec.json --quick
+   pod spec lint Specs/SUDGI/3.1.0/SUDGI.podspec.json --quick
    ```
 
 5. 提交并推送新增规格到 `main`。新依赖版本应随本次一并收录，或按 `SUDCoreKit`、`SUDReport`、`SUDGI` / `SUDM` 的顺序先行发布。
@@ -59,7 +59,7 @@ pod install --repo-update
 
 CocoaPods 从 `Specs` 目录识别版本，本仓库无须为每个 SDK 版本单独打 Git 标签。Swift Package Manager 仍通过各 SDK 仓库的版本标签发布。
 
-待 `3.1.0` 的正式产物和 podspec 准备完成后追加该版本，保留现有 `3.0.0` 规格。
+`3.1.0` 规格对应 SDK 构建版本 `3.1.0.1499`。追加后续版本时，保留所有已发布版本目录。
 
 ## Swift Package Manager
 

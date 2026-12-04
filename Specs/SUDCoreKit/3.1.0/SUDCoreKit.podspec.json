@@ -1,0 +1,33 @@
+{
+  "name": "SUDCoreKit",
+  "version": "3.1.0",
+  "license": {
+    "type": "Copyright",
+    "text": "Copyright © 2020-2026 SUD. All Rights Reserved.\n"
+  },
+  "homepage": "https://docs.sud.tech",
+  "authors": {
+    "sud.tech": "dev@sud.tech"
+  },
+  "summary": "The SUD core utilities for iOS.",
+  "description": "SUDCoreKit provides shared networking, encryption, logging, storage and utility capabilities for SUD SDKs.",
+  "documentation_url": "https://docs.sud.tech",
+  "platforms": {
+    "ios": "15.0"
+  },
+  "source": {
+    "http": "https://resource.sud.tech/developer/sdk/ios/SUDCoreKit-iOS-v3.1.0.1499.zip",
+    "sha256": "51c2b1c991a025092e24bcaf5b256cdac8816e956bc40f204be1498ff895b868"
+  },
+  "frameworks": [
+    "Foundation",
+    "UIKit",
+    "Security"
+  ],
+  "requires_arc": true,
+  "vendored_frameworks": "SUDCoreKit.xcframework",
+  "libraries": [
+    "sqlite3",
+    "c++"
+  ]
+}
