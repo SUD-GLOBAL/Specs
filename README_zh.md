@@ -1,0 +1,70 @@
+# SUD CocoaPods Specs
+
+[English](README.md)
+
+SUD iOS SDK 的公开 CocoaPods 规格仓库。仓库按版本保存 podspec，SDK 二进制从各 podspec 指定的 SUD CDN 下载。
+
+## 集成
+
+在 `Podfile` 中添加两个源，将 SUD 源放在前面：
+
+```ruby
+source 'https://github.com/SUD-GLOBAL/Specs.git'
+source 'https://cdn.cocoapods.org/'
+
+platform :ios, '15.0'
+
+target 'YourApp' do
+  use_frameworks!
+  pod 'SUDGI', '3.0.0'
+
+  # 可选广告集成：按需选择一个组合。
+  # pod 'SUDM/china', '3.0.0'
+  # pod 'SUDM/global', '3.0.0'
+end
+```
+
+随后执行：
+
+```bash
+pod install --repo-update
+```
+
+`SUDGI` 和 `SUDM` 会自动解析其 `SUDCoreKit`、`SUDReport` 依赖。保留 CocoaPods CDN 源以获取第三方依赖。`SUDM` 默认使用 `global` 子规格；只需要不含广告适配器的聚合运行时时，可选择 `SUDM/base`。
+
+## 已收录版本
+
+| Pod | 版本 |
+| --- | --- |
+| SUDCoreKit | 3.0.0 |
+| SUDReport | 3.0.0 |
+| SUDGI | 3.0.0 |
+| SUDM | 3.0.0 |
+
+初始收录的 `3.0.0` 规格与 CocoaPods trunk 已发布的元数据保持一致。
+
+## 发布新版本
+
+1. 构建并上传正式 ZIP，核对文件的实际 SHA256。
+2. 在 podspec 中确认版本号、ZIP URL、SHA256、framework 路径、平台要求和依赖版本约束。
+3. 按 `Specs/<PodName>/<Version>/<PodName>.podspec` 或 `<PodName>.podspec.json` 新增文件，保留已有版本目录。依赖模块按各自实际发布版本填写，无须与主 SDK 使用相同版本号。
+4. 检查元数据，再使用本源和 CocoaPods CDN，在干净宿主中验证依赖解析和集成。`--quick` 仅检查元数据，不下载二进制或构建 SDK：
+
+   ```bash
+   pod spec lint Specs/SUDGI/3.0.0/SUDGI.podspec.json --quick
+   ```
+
+5. 提交并推送新增规格到 `main`。新依赖版本应随本次一并收录，或按 `SUDCoreKit`、`SUDReport`、`SUDGI` / `SUDM` 的顺序先行发布。
+6. 使用干净宿主验证公开源后，再对外宣布版本可用。
+
+CocoaPods 从 `Specs` 目录识别版本，本仓库无须为每个 SDK 版本单独打 Git 标签。Swift Package Manager 仍通过各 SDK 仓库的版本标签发布。
+
+待 `3.1.0` 的正式产物和 podspec 准备完成后追加该版本，保留现有 `3.0.0` 规格。
+
+## Swift Package Manager
+
+通过 Swift Package Manager 集成时，使用对应 SDK 仓库：
+
+- [SUDGI](https://github.com/SUD-GLOBAL/sud-gi-ios)
+- [SUDM](https://github.com/SUD-GLOBAL/sud-m-ios)
+- [SUDCore](https://github.com/SUD-GLOBAL/sud-core-ios)

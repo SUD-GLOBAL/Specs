@@ -1,1 +1,70 @@
-# Specs
+# SUD CocoaPods Specs
+
+[简体中文](README_zh.md)
+
+The public CocoaPods specifications repository for SUD iOS SDKs. It stores versioned podspecs; SDK binaries are downloaded from the SUD CDN referenced by each podspec.
+
+## Integration
+
+Add both sources to your `Podfile`, with the SUD source first:
+
+```ruby
+source 'https://github.com/SUD-GLOBAL/Specs.git'
+source 'https://cdn.cocoapods.org/'
+
+platform :ios, '15.0'
+
+target 'YourApp' do
+  use_frameworks!
+  pod 'SUDGI', '3.0.0'
+
+  # Optional advertising integration: choose the combination you need.
+  # pod 'SUDM/china', '3.0.0'
+  # pod 'SUDM/global', '3.0.0'
+end
+```
+
+Then run:
+
+```bash
+pod install --repo-update
+```
+
+`SUDGI` and `SUDM` resolve their `SUDCoreKit` and `SUDReport` dependencies automatically. Keep the CocoaPods CDN source for third-party dependencies. `SUDM` defaults to its `global` subspec; use `SUDM/base` for the mediation runtime without advertising adapters.
+
+## Available versions
+
+| Pod | Version |
+| --- | --- |
+| SUDCoreKit | 3.0.0 |
+| SUDReport | 3.0.0 |
+| SUDGI | 3.0.0 |
+| SUDM | 3.0.0 |
+
+The initial `3.0.0` specifications mirror the metadata already published on CocoaPods trunk.
+
+## Publishing a version
+
+1. Build and upload the release ZIPs, then verify their actual SHA256 values.
+2. Finalize each podspec with its version, ZIP URL, SHA256, framework paths, platform requirements and dependency constraints.
+3. Add it as `Specs/<PodName>/<Version>/<PodName>.podspec` or `<PodName>.podspec.json`. Preserve existing version directories. Versions of dependencies follow their own releases; they do not need to share the SDK version.
+4. Check metadata, then validate dependency resolution and integration in a clean host app using this source and the CocoaPods CDN. `--quick` only checks metadata; it does not download binaries or build the SDK:
+
+   ```bash
+   pod spec lint Specs/SUDGI/3.0.0/SUDGI.podspec.json --quick
+   ```
+
+5. Commit and push the new specs to `main`. Include newly required dependency versions in the same update, or publish them first in this order: `SUDCoreKit`, `SUDReport`, then `SUDGI` / `SUDM`.
+6. Verify the published source with a clean host app before announcing the release.
+
+CocoaPods versions are discovered from the `Specs` directories; this repository does not require a Git tag for each SDK release. Swift Package Manager releases continue to use tags in the individual SDK repositories.
+
+Add `3.1.0` after its release artifacts and podspecs are ready. Keep the current `3.0.0` specifications intact.
+
+## Swift Package Manager
+
+For Swift Package Manager integration, use the corresponding SDK repository:
+
+- [SUDGI](https://github.com/SUD-GLOBAL/sud-gi-ios)
+- [SUDM](https://github.com/SUD-GLOBAL/sud-m-ios)
+- [SUDCore](https://github.com/SUD-GLOBAL/sud-core-ios)
