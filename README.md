@@ -32,6 +32,8 @@ pod install --repo-update
 
 `SUDGI` and `SUDM` resolve their `SUDCoreKit` and `SUDReport` dependencies automatically. Keep the CocoaPods CDN source for third-party dependencies. `SUDM` defaults to its `global` subspec; use `SUDM/base` for the mediation runtime without advertising adapters.
 
+For the Pro SDK, replace the `SUDGI` declaration with `pod 'SUDGI-pro', '3.1.0'`. Both editions import as `SUDGI`; choose one per app target. Pro supports arm64 devices and x86_64 simulators, and its pod excludes arm64 for simulator builds.
+
 ## Available versions
 
 | Pod | Version |
@@ -39,6 +41,7 @@ pod install --repo-update
 | SUDCoreKit | 3.0.0, 3.1.0 |
 | SUDReport | 3.0.0, 3.1.0 |
 | SUDGI | 3.0.0, 3.1.0 |
+| SUDGI-pro | 3.1.0 |
 | SUDM | 3.0.0, 3.1.0 |
 
 The initial `3.0.0` specifications mirror the metadata already published on CocoaPods trunk.
@@ -59,7 +62,7 @@ The initial `3.0.0` specifications mirror the metadata already published on Coco
 
 CocoaPods versions are discovered from the `Specs` directories; this repository does not require a Git tag for each SDK release. Swift Package Manager releases continue to use tags in the individual SDK repositories.
 
-The `3.1.0` specifications use SDK build `3.1.0.1499`. Keep previously published version directories intact when adding later releases.
+The standard `3.1.0` specifications use SDK build `3.1.0.1499`; `SUDGI-pro 3.1.0` uses build `3.1.0.1501-pro`. Keep previously published version directories intact when adding later releases.
 
 ## Swift Package Manager
 

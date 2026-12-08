@@ -32,6 +32,8 @@ pod install --repo-update
 
 `SUDGI` 和 `SUDM` 会自动解析其 `SUDCoreKit`、`SUDReport` 依赖。保留 CocoaPods CDN 源以获取第三方依赖。`SUDM` 默认使用 `global` 子规格；只需要不含广告适配器的聚合运行时时，可选择 `SUDM/base`。
 
+集成 Pro 时，将 `SUDGI` 声明替换为 `pod 'SUDGI-pro', '3.1.0'`。两者导入模块名均为 `SUDGI`，每个 App target 选择一个版本。Pro 支持 arm64 真机和 x86_64 模拟器，Pod 已为模拟器排除 arm64。
+
 ## 已收录版本
 
 | Pod | 版本 |
@@ -39,6 +41,7 @@ pod install --repo-update
 | SUDCoreKit | 3.0.0, 3.1.0 |
 | SUDReport | 3.0.0, 3.1.0 |
 | SUDGI | 3.0.0, 3.1.0 |
+| SUDGI-pro | 3.1.0 |
 | SUDM | 3.0.0, 3.1.0 |
 
 初始收录的 `3.0.0` 规格与 CocoaPods trunk 已发布的元数据保持一致。
@@ -59,7 +62,7 @@ pod install --repo-update
 
 CocoaPods 从 `Specs` 目录识别版本，本仓库无须为每个 SDK 版本单独打 Git 标签。Swift Package Manager 仍通过各 SDK 仓库的版本标签发布。
 
-`3.1.0` 规格对应 SDK 构建版本 `3.1.0.1499`。追加后续版本时，保留所有已发布版本目录。
+标准版 `3.1.0` 规格对应 SDK 构建版本 `3.1.0.1499`；`SUDGI-pro 3.1.0` 对应 `3.1.0.1501-pro`。追加后续版本时，保留所有已发布版本目录。
 
 ## Swift Package Manager
 
