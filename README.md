@@ -2,7 +2,7 @@
 
 [简体中文](README_zh.md)
 
-The public CocoaPods specifications repository for SUD iOS SDKs. It stores versioned podspecs; SDK binaries are downloaded from the SUD CDN referenced by each podspec.
+This repository hosts versioned CocoaPods specifications for SUD iOS SDKs. CocoaPods downloads SDK binaries from the URL in each podspec.
 
 ## Integration
 
@@ -16,11 +16,14 @@ platform :ios, '15.0'
 
 target 'YourApp' do
   use_frameworks!
-  pod 'SUDGI', '3.1.0'
+  pod 'SUDGI', '3.2.0'
 
   # Optional advertising integration: choose the combination you need.
-  # pod 'SUDM/china', '3.1.0'
-  # pod 'SUDM/global', '3.1.0'
+  # pod 'SUDM/china', '3.2.0'
+  # pod 'SUDM/global', '3.2.0'
+
+  # Optional speech recognition. Use SudASR/Base for base features only.
+  # pod 'SudASR', '3.2.0'
 end
 ```
 
@@ -30,19 +33,20 @@ Then run:
 pod install --repo-update
 ```
 
-`SUDGI` and `SUDM` resolve their `SUDCoreKit` and `SUDReport` dependencies automatically. Keep the CocoaPods CDN source for third-party dependencies. `SUDM` defaults to its `global` subspec; use `SUDM/base` for the mediation runtime without advertising adapters.
+`SUDGI`, `SUDGI-pro`, `SUDM`, and `SudASR` resolve their `SUDCoreKit` and `SUDReport` dependencies automatically. Keep the CocoaPods CDN source for third-party dependencies. `SUDM` defaults to its `global` subspec; use `SUDM/base` for the mediation runtime without advertising adapters.
 
-For the Pro SDK, replace the `SUDGI` declaration with `pod 'SUDGI-pro', '3.1.0'`. Both editions import as `SUDGI`; choose one per app target. Pro supports arm64 devices and x86_64 simulators, and its pod excludes arm64 for simulator builds.
+For the Pro SDK, replace the `SUDGI` declaration with `pod 'SUDGI-pro', '3.2.0'`. Both editions import as `SUDGI`; choose one per app target. Pro supports arm64 devices and x86_64 simulators, and its pod excludes arm64 for simulator builds.
 
 ## Available versions
 
 | Pod | Version |
 | --- | --- |
-| SUDCoreKit | 3.0.0, 3.1.0 |
-| SUDReport | 3.0.0, 3.1.0 |
-| SUDGI | 3.0.0, 3.1.0 |
-| SUDGI-pro | 3.1.0 |
-| SUDM | 3.0.0, 3.1.0 |
+| SUDCoreKit | 3.0.0, 3.1.0, 3.2.0 |
+| SUDReport | 3.0.0, 3.1.0, 3.2.0 |
+| SUDGI | 3.0.0, 3.1.0, 3.2.0 |
+| SUDGI-pro | 3.1.0, 3.2.0 |
+| SUDM | 3.0.0, 3.1.0, 3.2.0 |
+| SudASR | 3.2.0 |
 
 The initial `3.0.0` specifications mirror the metadata already published on CocoaPods trunk.
 
@@ -54,20 +58,22 @@ The initial `3.0.0` specifications mirror the metadata already published on Coco
 4. Check metadata, then validate dependency resolution and integration in a clean host app using this source and the CocoaPods CDN. `--quick` only checks metadata; it does not download binaries or build the SDK:
 
    ```bash
-   pod spec lint Specs/SUDGI/3.1.0/SUDGI.podspec.json --quick
+   pod spec lint Specs/SUDGI/3.2.0/SUDGI.podspec.json --quick
    ```
 
-5. Commit and push the new specs to `main`. Include newly required dependency versions in the same update, or publish them first in this order: `SUDCoreKit`, `SUDReport`, then `SUDGI` / `SUDM`.
+5. Commit and push the new specs to `main`. Include newly required dependency versions in the same update, or publish them first in this order: `SUDCoreKit`, `SUDReport`, then `SUDGI` / `SUDGI-pro` / `SUDM` / `SudASR`.
 6. Verify the published source with a clean host app before announcing the release.
 
 CocoaPods versions are discovered from the `Specs` directories; this repository does not require a Git tag for each SDK release. Swift Package Manager releases continue to use tags in the individual SDK repositories.
 
-The standard `3.1.0` specifications use SDK build `3.1.0.1499`; `SUDGI-pro 3.1.0` uses build `3.1.0.1501-pro`. Keep previously published version directories intact when adding later releases.
+The standard `3.2.0` specifications use SDK build `3.2.0.1502`; `SUDGI-pro 3.2.0` uses build `3.2.0.1502-pro`. Keep previously published version directories intact when adding later releases.
 
 ## Swift Package Manager
 
 For Swift Package Manager integration, use the corresponding SDK repository:
 
 - [SUDGI](https://github.com/SUD-GLOBAL/sud-gi-ios)
+- [SUDGI-pro](https://github.com/SUD-GLOBAL/sud-gi-ios-pro)
 - [SUDM](https://github.com/SUD-GLOBAL/sud-m-ios)
 - [SUDCore](https://github.com/SUD-GLOBAL/sud-core-ios)
+- [SudASR](https://github.com/SudTechnology/sud-asr-ios/tree/release/3.x)
