@@ -1,0 +1,38 @@
+{
+  "authors": {
+    "sud.tech": "dev@sud.tech"
+  },
+  "dependencies": {
+    "SUDCoreKit": [
+      "3.2.0"
+    ]
+  },
+  "description": "SUDReport provides common event persistence, scheduling and transport abstractions.",
+  "documentation_url": "https://docs.sud.tech",
+  "frameworks": [
+    "Foundation",
+    "UIKit",
+    "Security"
+  ],
+  "homepage": "https://docs.sud.tech",
+  "libraries": [
+    "sqlite3",
+    "c++"
+  ],
+  "license": {
+    "text": "Copyright © 2020-2026 SUD. All Rights Reserved.\n",
+    "type": "Copyright"
+  },
+  "name": "SUDReport",
+  "platforms": {
+    "ios": "15.0"
+  },
+  "requires_arc": true,
+  "source": {
+    "http": "https://nexus.sud.center/repository/ios/3.x/3.2.0/SUDReport/SUDReport-iOS-v3.2.0.1502.zip",
+    "sha256": "0b7d0bf45879a0eb4a581fc5cefef9840599332fc8277cec04baa90bf913a334"
+  },
+  "summary": "The SUD report runtime for iOS.",
+  "vendored_frameworks": "SUDReport.xcframework",
+  "version": "3.2.0"
+}

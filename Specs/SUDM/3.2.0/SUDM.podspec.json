@@ -1,0 +1,188 @@
+{
+  "authors": {
+    "sud.tech": "dev@sud.tech"
+  },
+  "default_subspecs": "global",
+  "description": "SUDM provides mediation runtime and adapters for SUDGI advertising.",
+  "documentation_url": "https://docs.sud.tech",
+  "frameworks": [
+    "Foundation",
+    "UIKit",
+    "AdSupport"
+  ],
+  "homepage": "https://docs.sud.tech",
+  "license": {
+    "text": "Copyright © 2020-2026 SUD. All Rights Reserved.\n",
+    "type": "Copyright"
+  },
+  "name": "SUDM",
+  "platforms": {
+    "ios": "15.0"
+  },
+  "requires_arc": true,
+  "source": {
+    "http": "https://nexus.sud.center/repository/ios/3.x/3.2.0/SUDM/SUDM-iOS-v3.2.0.1502.zip",
+    "sha256": "da1bfb8685c098a9debab4f5891a2bb36c93c5c40ffebe66ced7d5f4a723dc2c"
+  },
+  "subspecs": [
+    {
+      "dependencies": {
+        "SUDCoreKit": [
+          "3.2.0"
+        ],
+        "SUDReport": [
+          "3.2.0"
+        ]
+      },
+      "libraries": [
+        "sqlite3",
+        "c++"
+      ],
+      "name": "base",
+      "vendored_frameworks": "SUDM.xcframework"
+    },
+    {
+      "dependencies": {
+        "SUDCoreKit": [
+          "3.2.0"
+        ],
+        "SUDM/base": [],
+        "SUDReport": [
+          "3.2.0"
+        ]
+      },
+      "name": "sudad",
+      "vendored_frameworks": [
+        "SUDMAdapterSUDAD.xcframework",
+        "SUDAD.xcframework"
+      ]
+    },
+    {
+      "dependencies": {
+        "CartySDK": [
+          "1.10.0"
+        ],
+        "SUDM/base": []
+      },
+      "libraries": [
+        "sqlite3",
+        "c++"
+      ],
+      "name": "carty",
+      "pod_target_xcconfig": {
+        "OTHER_LDFLAGS": "$(inherited) -ObjC"
+      },
+      "user_target_xcconfig": {
+        "LIBRARY_SEARCH_PATHS": "$(inherited) \"$(SDKROOT)/usr/lib/swift\" \"$(TOOLCHAIN_DIR)/usr/lib/swift/$(PLATFORM_NAME)\""
+      },
+      "vendored_frameworks": "SUDMAdapterCarty.xcframework"
+    },
+    {
+      "dependencies": {
+        "Google-Mobile-Ads-SDK": [
+          "~> 13.7.0"
+        ],
+        "SUDM/base": []
+      },
+      "libraries": [
+        "sqlite3",
+        "c++"
+      ],
+      "name": "admob",
+      "pod_target_xcconfig": {
+        "OTHER_LDFLAGS": "$(inherited) -ObjC"
+      },
+      "vendored_frameworks": "SUDMAdapterAdmob.xcframework"
+    },
+    {
+      "dependencies": {
+        "AppLovinSDK": [
+          "~> 13.6.3"
+        ],
+        "SUDM/base": []
+      },
+      "libraries": [
+        "sqlite3",
+        "c++"
+      ],
+      "name": "max",
+      "pod_target_xcconfig": {
+        "OTHER_LDFLAGS": "$(inherited) -ObjC"
+      },
+      "vendored_frameworks": "SUDMAdapterMax.xcframework"
+    },
+    {
+      "dependencies": {
+        "SUDM/base": [],
+        "TPNMediationAdmobAdapter": [
+          "13.7.0.2.0"
+        ],
+        "TPNiOS": [
+          "6.5.73"
+        ]
+      },
+      "libraries": [
+        "sqlite3",
+        "c++"
+      ],
+      "name": "topon",
+      "pod_target_xcconfig": {
+        "OTHER_LDFLAGS": "$(inherited) -ObjC"
+      },
+      "vendored_frameworks": "SUDMAdapterTopOn.xcframework"
+    },
+    {
+      "dependencies": {
+        "AnyThinkMediationAdxSmartdigimktCNAdapter": [
+          "6.5.90.2.1"
+        ],
+        "AnyThinkiOS": [
+          "6.5.83"
+        ],
+        "Google-Mobile-Ads-SDK": [
+          "~> 13.7.0"
+        ],
+        "SUDM/base": []
+      },
+      "libraries": [
+        "sqlite3",
+        "c++"
+      ],
+      "name": "taku",
+      "pod_target_xcconfig": {
+        "OTHER_LDFLAGS": "$(inherited) -ObjC"
+      },
+      "vendored_frameworks": "SUDMAdapterTaku.xcframework"
+    },
+    {
+      "dependencies": {
+        "SUDM/sudad": [],
+        "SUDM/taku": []
+      },
+      "name": "china"
+    },
+    {
+      "dependencies": {
+        "SUDM/admob": [],
+        "SUDM/carty": [],
+        "SUDM/max": [],
+        "SUDM/topon": []
+      },
+      "name": "global"
+    },
+    {
+      "dependencies": {
+        "SUDM/global": []
+      },
+      "name": "full"
+    }
+  ],
+  "summary": "The SUD mediation SDK for iOS.",
+  "swift_version": "5.0",
+  "swift_versions": "5.0",
+  "user_target_xcconfig": {
+    "OTHER_LDFLAGS": "$(inherited) -ObjC"
+  },
+  "version": "3.2.0",
+  "weak_frameworks": "AppTrackingTransparency"
+}

@@ -1,0 +1,43 @@
+{
+  "authors": {
+    "sud.tech": "dev@sud.tech"
+  },
+  "dependencies": {
+    "SUDCoreKit": [
+      "3.2.0"
+    ],
+    "SUDReport": [
+      "3.2.0"
+    ]
+  },
+  "description": "SUDGI Pro Game SDK for iOS by SUD.",
+  "documentation_url": "https://docs.sud.tech",
+  "homepage": "https://docs.sud.tech",
+  "license": {
+    "text": "Copyright © 2020-2026 SUD. All Rights Reserved.\n",
+    "type": "Copyright"
+  },
+  "module_name": "SUDGI",
+  "name": "SUDGI-pro",
+  "platforms": {
+    "ios": "15.0"
+  },
+  "pod_target_xcconfig": {
+    "EXCLUDED_ARCHS[sdk=iphonesimulator*]": "arm64"
+  },
+  "requires_arc": true,
+  "source": {
+    "http": "https://nexus.sud.center/repository/ios/3.x/3.2.0/SUDGI-pro/SUDGI-iOS-v3.2.0.1502-pro.zip",
+    "sha256": "3de6bce8f1f273566c55d107959bbec02107c19e16d62b880e679138c1bdf229"
+  },
+  "summary": "The SUDGI Pro SDK for iOS.",
+  "user_target_xcconfig": {
+    "EXCLUDED_ARCHS[sdk=iphonesimulator*]": "arm64"
+  },
+  "vendored_frameworks": [
+    "SUDGI.xcframework",
+    "frameworks/libshine_wrapper.xcframework",
+    "frameworks/shine.xcframework"
+  ],
+  "version": "3.2.0"
+}

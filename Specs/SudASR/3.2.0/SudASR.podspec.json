@@ -1,0 +1,47 @@
+{
+  "authors": {
+    "sud.tech": "dev@sud.tech"
+  },
+  "default_subspecs": "Stand",
+  "description": "SUDASR is a ASR SDK for iOS by SUD.",
+  "documentation_url": "https://docs.sud.tech",
+  "homepage": "https://docs.sud.tech",
+  "license": {
+    "text": "Copyright © 2020-2025 SUD. All Rights Reserved.\n",
+    "type": "Copyright"
+  },
+  "name": "SudASR",
+  "platforms": {
+    "ios": "15.0"
+  },
+  "requires_arc": true,
+  "source": {
+    "http": "https://nexus.sud.center/repository/ios/3.x/3.2.0/SudASR/SUDASR-iOS-v3.2.0.1502.zip",
+    "sha256": "e74536799311f921432303702441471ff759138a3a14210d6dadf2b1526abf15"
+  },
+  "subspecs": [
+    {
+      "dependencies": {
+        "SUDCoreKit": [
+          "3.2.0"
+        ],
+        "SUDReport": [
+          "3.2.0"
+        ]
+      },
+      "name": "Base",
+      "vendored_frameworks": "SUDASR.xcframework"
+    },
+    {
+      "dependencies": {
+        "MicrosoftCognitiveServicesSpeech-iOS": [
+          "1.40.0"
+        ],
+        "SudASR/Base": []
+      },
+      "name": "Stand"
+    }
+  ],
+  "summary": "The SUDASR SDK for iOS.",
+  "version": "3.2.0"
+}
